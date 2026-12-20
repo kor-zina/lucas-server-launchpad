@@ -1,4 +1,4 @@
-lucas-arael-olin/
-lucas-web/
-lucas-backend/
-.vscode/
+/.env
+/.env.*
+!/.env.example
+/.vscode/

@@ -1,0 +1,9 @@
+[submodule "lucas-arael-olin"]
+	path = lucas-arael-olin
+	url = https://github.com/kor-zina/lucas-arael-olin.git
+[submodule "lucas-backend"]
+	path = lucas-backend
+	url = https://github.com/kor-zina/lucas-backend.git
+[submodule "lucas-web"]
+	path = lucas-web
+	url = https://github.com/kor-zina/lucas-web.git
