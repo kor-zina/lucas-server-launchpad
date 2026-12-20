@@ -6,9 +6,16 @@ default:
 init:
     git submodule update --init --recursive
     test -e .env || cp .env.example .env
+    install -d -m 700 .auth
+    @if ! test -f .auth/users.yaml; then printf '%s\n' 'Создайте первую учётную запись командой just user ИМЯ.'; fi
+
+user username:
+    install -d -m 700 .auth
+    docker compose run --rm --no-deps --build --user "$(id -u):$(id -g)" -v "$PWD/.auth:/manage" backend python -m lucas.manage_users --file /manage/users.yaml {{ quote(username) }}
 
 up:
     docker compose up --build --wait
+    docker compose exec -T gateway nginx -s reload
 
 down:
     docker compose down

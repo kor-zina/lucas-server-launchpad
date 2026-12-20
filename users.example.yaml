@@ -1,0 +1,4 @@
+# Создайте локальный .auth/users.yaml командой just user ИМЯ.
+users:
+  example:
+    password_hash: "<хеш Argon2id, сгенерированный утилитой>"
